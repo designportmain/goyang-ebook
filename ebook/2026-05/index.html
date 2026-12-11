@@ -569,10 +569,11 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
    LIBRARY_URL : '책자 목록으로' 버튼이 이동할 주소
    ===================================================== */
 const BOOK = {
+  "version": "20261211",   // 페이지 이미지를 바꿨을 때 이 숫자를 바꾸면 브라우저가 새 이미지를 불러와요
   "title": "AI 생성곡 ‘받쓰 퀴즈’로 층상 구조 암기 마스터하기",
   "pageCount": 8,
   "ratio": 1.4145,
-  PDF_URL: "../../pdf/2026-05.pdf",
+  PDF_URL: "../../pdf/2026-05.pdf?v=20261211",
   LIBRARY_URL: "../../index.html#y2026",
   "toc": [
     {
@@ -603,7 +604,7 @@ const BOOK = {
 };
 function loadBook(){
   const n=i=>String(i).padStart(3,'0');
-  S.pages=Array.from({length:BOOK.pageCount},(_,i)=>({type:'img',url:`pages/p-${n(i+1)}.jpg`,thumb:`pages/p-${n(i+1)}.jpg`}));
+  S.pages=Array.from({length:BOOK.pageCount},(_,i)=>({type:'img',url:`pages/p-${n(i+1)}.jpg?v=${BOOK.version||''}`,thumb:`pages/p-${n(i+1)}.jpg?v=${BOOK.version||''}`}));
   S.toc=BOOK.toc.map(x=>({t:x.t,p:x.p-1}));
   S.title=BOOK.title; S.ratio=BOOK.ratio;
   document.getElementById('btnHome').href=BOOK.LIBRARY_URL;
